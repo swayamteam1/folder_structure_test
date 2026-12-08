@@ -7,6 +7,8 @@ import autoprefixer from 'autoprefixer';
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react()],
+  // Load VITE_* vars from the monorepo root `.env` (single source of truth)
+  envDir: path.resolve(__dirname, '../../'),
   css: {
     postcss: {
       plugins: [tailwindcss(), autoprefixer()]

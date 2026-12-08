@@ -1,6 +1,6 @@
 import { Pool } from 'pg';
 import dotenv from 'dotenv';
-dotenv.config({ path: './apps/backend/.env' });
+dotenv.config({ path: './.env' });
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5433/pern_monorepo_dev'

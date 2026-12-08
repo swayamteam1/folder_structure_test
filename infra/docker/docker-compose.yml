@@ -3,16 +3,18 @@ services:
     image: postgres:16-alpine
     container_name: pern-postgres
     restart: always
+    # Init credentials for the Postgres image only (not app env vars).
+    # App services read DATABASE_URL from the root .env via env_file.
     environment:
-      POSTGRES_USER: ${PGUSER:-postgres}
-      POSTGRES_PASSWORD: ${PGPASSWORD:-postgres}
-      POSTGRES_DB: ${PGDATABASE:-pern_monorepo_dev}
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: pern_monorepo_dev
     ports:
-      - "${PGPORT:-5433}:5432"
+      - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U ${PGUSER:-postgres}" ]
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -23,12 +25,12 @@ services:
       dockerfile: Dockerfile
     container_name: pern-backend
     restart: always
+    env_file:
+      - ../../.env
     environment:
-      NODE_ENV: development
-      PORT: 5000
-      DATABASE_URL: postgresql://${PGUSER:-postgres}:${PGPASSWORD:-postgres}@postgres:5432/${PGDATABASE:-pern_monorepo_dev}
-      JWT_SECRET: ${JWT_SECRET:-super_secret_jwt_key}
-      CLIENT_URL: http://localhost:5173
+      # Docker-network DATABASE_URL (host `postgres`); credentials match the Postgres service above.
+      # Outside Docker, apps use DATABASE_URL from the root .env only.
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/pern_monorepo_dev
     ports:
       - "5000:5000"
     depends_on:
@@ -43,8 +45,8 @@ services:
       dockerfile: Dockerfile
     container_name: pern-frontend
     restart: always
-    environment:
-      VITE_API_URL: http://localhost:5000/api
+    env_file:
+      - ../../.env
     ports:
       - "5173:5173"
     depends_on:

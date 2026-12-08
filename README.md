@@ -75,9 +75,8 @@ A production-grade full-stack monorepo architecture built with clean modular sep
 # 1. Install workspace dependencies
 pnpm install
 
-# 2. Copy environment files
-cp apps/backend/.env.example apps/backend/.env
-cp apps/frontend/.env.example apps/frontend/.env
+# 2. Copy the single root environment file
+cp .env.example .env
 
 # 3. Start PostgreSQL with Docker
 docker compose -f infra/docker/docker-compose.yml up -d postgres
