@@ -9,8 +9,10 @@
   ],
   "scripts": {
     "dev": "pnpm --filter ./apps/* --parallel run dev",
-    "dev:client": "pnpm --filter @apps/client run dev",
-    "dev:server": "pnpm --filter @apps/server run dev",
+    "dev:frontend": "pnpm --filter @apps/frontend run dev",
+    "dev:backend": "pnpm --filter @apps/backend run dev",
+    "dev:client": "pnpm --filter @apps/frontend run dev",
+    "dev:server": "pnpm --filter @apps/backend run dev",
     "dev:worker": "pnpm --filter @apps/worker run dev",
     "build": "pnpm --filter ./packages/* run build && pnpm --filter ./apps/* run build",
     "lint": "pnpm -r run lint",

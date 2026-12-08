@@ -17,11 +17,11 @@ services:
       timeout: 5s
       retries: 5
 
-  server:
+  backend:
     build:
-      context: ../../apps/server
+      context: ../../apps/backend
       dockerfile: Dockerfile
-    container_name: pern-server
+    container_name: pern-backend
     restart: always
     environment:
       NODE_ENV: development
@@ -35,20 +35,20 @@ services:
       postgres:
         condition: service_healthy
     volumes:
-      - ../../apps/server/src:/app/src
+      - ../../apps/backend/src:/app/src
 
-  client:
+  frontend:
     build:
-      context: ../../apps/client
+      context: ../../apps/frontend
       dockerfile: Dockerfile
-    container_name: pern-client
+    container_name: pern-frontend
     restart: always
     environment:
       VITE_API_URL: http://localhost:5000/api
     ports:
       - "5173:5173"
     depends_on:
-      - server
+      - backend
 
 volumes:
   postgres_data:

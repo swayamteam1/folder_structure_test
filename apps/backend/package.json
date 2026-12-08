@@ -1,5 +1,5 @@
 {
-  "name": "@apps/server",
+  "name": "@apps/backend",
   "version": "1.0.0",
   "private": true,
   "description": "Express REST API with PostgreSQL connection pooling in TypeScript",

@@ -8,7 +8,7 @@ if (!moduleName) {
   process.exit(1);
 }
 
-const targetDir = path.join(__dirname, '..', 'apps', 'server', 'src', 'modules', moduleName);
+const targetDir = path.join(__dirname, '..', 'apps', 'backend', 'src', 'modules', moduleName);
 if (fs.existsSync(targetDir)) {
   console.error(`❌ Module "${moduleName}" already exists at ${targetDir}`);
   process.exit(1);
@@ -66,7 +66,7 @@ export default router;
 
 for (const [fileName, content] of Object.entries(files)) {
   fs.writeFileSync(path.join(targetDir, fileName), content.trim() + '\n');
-  console.log(`Created: apps/server/src/modules/${moduleName}/${fileName}`);
+  console.log(`Created: apps/backend/src/modules/${moduleName}/${fileName}`);
 }
 
-console.log(`✅ Module "${moduleName}" generated successfully! Don't forget to mount it in apps/server/src/routes/index.ts`);
+console.log(`✅ Module "${moduleName}" generated successfully! Don't forget to mount it in apps/backend/src/routes/index.ts`);

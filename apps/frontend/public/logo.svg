@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Creator: CorelDRAW X7 -->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="8.26772in" height="11.6929in" version="1.1" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd"
+viewBox="0 0 8268 11693"
+ xmlns:xlink="http://www.w3.org/1999/xlink">
+ <defs>
+  <style type="text/css">
+   <![CDATA[
+    .fil2 {fill:url(#id0)}
+    .fil0 {fill:url(#id1)}
+    .fil1 {fill:url(#id2)}
+   ]]>
+  </style>
+  <linearGradient id="id0" gradientUnits="userSpaceOnUse" x1="5362.14" y1="2636.51" x2="5180.53" y2="3783.11">
+   <stop offset="0" style="stop-opacity:1; stop-color:#872874"/>
+   <stop offset="0.619608" style="stop-opacity:1; stop-color:#222F52"/>
+   <stop offset="1" style="stop-opacity:1; stop-color:#003156"/>
+  </linearGradient>
+  <linearGradient id="id1" gradientUnits="userSpaceOnUse" x1="3656.3" y1="5861.57" x2="3427.76" y2="7304.51">
+   <stop offset="0" style="stop-opacity:1; stop-color:#9E2586"/>
+   <stop offset="0.101961" style="stop-opacity:1; stop-color:#003156"/>
+   <stop offset="0.501961" style="stop-opacity:1; stop-color:#004457"/>
+   <stop offset="0.74902" style="stop-opacity:1; stop-color:#0D8349"/>
+   <stop offset="1" style="stop-opacity:1; stop-color:#006B5B"/>
+  </linearGradient>
+  <linearGradient id="id2" gradientUnits="userSpaceOnUse" xlink:href="#id1" x1="4602.27" y1="2814.64" x2="3721.19" y2="8377.61">
+  </linearGradient>
+ </defs>
+ <g id="Layer_x0020_1">
+  <metadata id="CorelCorpID_0Corel-Layer"/>
+  <g id="_2450958951760">
+   <g>
+    <path class="fil0" d="M2581 6917c245,202 1293,451 1628,313 144,-60 282,-195 303,-389 -193,63 -245,159 -620,132 -312,-22 -576,-131 -775,-343 -116,-124 -223,-293 -292,-457 -30,-70 -69,-227 -100,-277l-153 3 9 1018z"/>
+    <path class="fil1" d="M3670 8592c-3,-30 -10,-60 -8,-90 2,-34 18,-51 44,-74 640,-579 1083,-1227 1107,-2044 -16,-445 -354,-604 -902,-796 -241,-81 -477,-176 -708,-297 -628,-428 -835,-1233 -189,-1754 558,-398 1242,-461 2030,-255l195 -287 -208 -81 608 -314 -8 666 -156 -162c-159,239 -319,477 -478,715 -1004,-912 -2532,391 -892,949 828,270 1722,610 1585,1660 -113,977 -847,1767 -2020,2164z"/>
+   </g>
+   <path class="fil2" d="M5631 3266l8 -666 -736 1141c32,24 63,50 94,78l478 -715 156 162z"/>
+  </g>
+ </g>
+</svg>

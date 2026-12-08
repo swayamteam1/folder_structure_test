@@ -10,11 +10,11 @@ services:
     volumes:
       - prod_postgres_data:/var/lib/postgresql/data
 
-  server:
+  backend:
     build:
-      context: ../../apps/server
+      context: ../../apps/backend
       dockerfile: Dockerfile
-    container_name: pern-prod-server
+    container_name: pern-prod-backend
     restart: always
     environment:
       NODE_ENV: production
@@ -26,16 +26,16 @@ services:
     depends_on:
       - postgres
 
-  client:
+  frontend:
     build:
-      context: ../../apps/client
+      context: ../../apps/frontend
       dockerfile: Dockerfile
-    container_name: pern-prod-client
+    container_name: pern-prod-frontend
     restart: always
     ports:
       - "5173:5173"
     depends_on:
-      - server
+      - backend
 
 volumes:
   prod_postgres_data:

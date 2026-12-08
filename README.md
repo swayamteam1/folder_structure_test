@@ -4,8 +4,8 @@ A production-grade full-stack monorepo architecture built with clean modular sep
 
 ## 🚀 Tech Stack
 
-- **Frontend Client**: [apps/client](file:///apps/client/) - React 18+ (`.tsx`), Vite, Tailwind CSS, React Router DOM, Context API.
-- **Backend Server**: [apps/server](file:///apps/server/) - Express (`.ts`), Node.js, PostgreSQL (`pg` Connection Pool), JWT Auth, RBAC.
+- **Frontend Client**: [apps/frontend](file:///apps/frontend/) - React 18+ (`.tsx`), Vite, Tailwind CSS, React Router DOM, Context API.
+- **Backend Server**: [apps/backend](file:///apps/backend/) - Express (`.ts`), Node.js, PostgreSQL (`pg` Connection Pool), JWT Auth, RBAC.
 - **Worker**: [apps/worker](file:///apps/worker/) - Cloudflare Worker edge function template.
 - **Shared Packages**:
   - `@packages/shared`: Shared constants, utility helpers, types, and DTOs in TypeScript.
@@ -21,7 +21,7 @@ A production-grade full-stack monorepo architecture built with clean modular sep
 ```text
 ├── .github/workflows/          # CI/CD pipelines (ci, test, deploy)
 ├── apps/
-│   ├── client/                 # React + Vite + Tailwind CSS frontend (TSX)
+│   ├── frontend/               # React + Vite + Tailwind CSS frontend (TSX)
 │   │   ├── public/             # Static public assets
 │   │   └── src/
 │   │       ├── app/            # Store (TS), router (TSX), and context providers (TSX)
@@ -36,7 +36,7 @@ A production-grade full-stack monorepo architecture built with clean modular sep
 │   │       ├── styles/         # Tailwind and global CSS
 │   │       ├── types/          # Client-side TypeScript interfaces
 │   │       └── utils/          # Frontend helper utilities (TS)
-│   ├── server/                 # Express + Node.js + PostgreSQL backend (TS)
+│   ├── backend/                # Express + Node.js + PostgreSQL backend (TS)
 │   │   ├── src/
 │   │   │   ├── config/         # PostgreSQL (pg pool), CORS, env configuration (TS)
 │   │   │   ├── constants/      # HTTP status codes and error definitions (TS)
@@ -76,8 +76,8 @@ A production-grade full-stack monorepo architecture built with clean modular sep
 pnpm install
 
 # 2. Copy environment files
-cp apps/server/.env.example apps/server/.env
-cp apps/client/.env.example apps/client/.env
+cp apps/backend/.env.example apps/backend/.env
+cp apps/frontend/.env.example apps/frontend/.env
 
 # 3. Start PostgreSQL with Docker
 docker compose -f infra/docker/docker-compose.yml up -d postgres

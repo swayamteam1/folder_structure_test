@@ -37,7 +37,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Run Server Tests
-        run: pnpm --filter @apps/server test
+        run: pnpm --filter @apps/backend test
         env:
           DATABASE_URL: postgresql://test_user:test_password@localhost:5432/test_db
           JWT_SECRET: test_jwt_secret_token

@@ -1,7 +1,7 @@
 # System Architecture: PERN Monorepo (TypeScript)
 
 ## 1. Overview
-This monorepo utilizes the **PERN stack** (PostgreSQL, Express, React+Vite+Tailwind, Node.js) fully typed with **TypeScript**, orchestrated using PNPM workspaces. It separates concerns into client applications (`apps/client`), server APIs (`apps/server`), edge workers (`apps/worker`), and cross-package libraries (`packages/*`).
+This monorepo utilizes the **PERN stack** (PostgreSQL, Express, React+Vite+Tailwind, Node.js) fully typed with **TypeScript**, orchestrated using PNPM workspaces. It separates concerns into client applications (`apps/frontend`), server APIs (`apps/backend`), edge workers (`apps/worker`), and cross-package libraries (`packages/*`).
 
 ```
                     ┌─────────────────────────┐
@@ -13,7 +13,7 @@ This monorepo utilizes the **PERN stack** (PostgreSQL, Express, React+Vite+Tailw
         │ HTTP (Port 5173)                              │ HTTP API Requests (Port 5000)
         ▼                                               ▼
 ┌───────────────┐                               ┌───────────────┐
-│  apps/client  │                               │  apps/server  │
+│ apps/frontend │                               │ apps/backend  │
 │ (React/TSX)   │                               │ (Express/TS)  │
 └───────┬───────┘                               └───────┬───────┘
         │                                               │

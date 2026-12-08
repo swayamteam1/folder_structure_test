@@ -24,10 +24,10 @@ export function HomePage() {
         </div>
 
         <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-          <Card title="⚡ React + Vite + Tailwind (TSX)" subtitle="apps/client">
+          <Card title="⚡ React + Vite + Tailwind (TSX)" subtitle="apps/frontend">
             Type-safe frontend with hot-reload, design tokens, reusable components, and Tailwind styling.
           </Card>
-          <Card title="🐘 Express + PostgreSQL (TS)" subtitle="apps/server">
+          <Card title="🐘 Express + PostgreSQL (TS)" subtitle="apps/backend">
             Connection pooling via <code className="text-xs bg-slate-100 p-1 rounded font-mono">pg.Pool</code>, relational schema, JWT auth, and typed controllers.
           </Card>
           <Card title="📦 Monorepo Workspace (TS)" subtitle="packages/*">
