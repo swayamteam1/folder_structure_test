@@ -8,6 +8,6 @@ export default {
       });
     }
 
-    return new Response('PERN Cloudflare Edge Worker active.', { status: 200 });
+    return new Response('Cloudflare Edge Worker active.', { status: 200 });
   }
 };
