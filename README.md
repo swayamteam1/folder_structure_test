@@ -17,7 +17,6 @@ Full-stack TypeScript monorepo: PostgreSQL, Express, React (Vite + Tailwind), an
 │   └── backend/                # Express API + Cloudflare worker entry
 ├── packages/                   # Shared TypeScript libraries
 ├── infra/                      # Docker & Cloudflare notes
-├── scripts/                    # Seed, cleanup, generators
 └── docs/                       # Architecture & deployment guides
 ```
 
@@ -36,7 +35,6 @@ cp .env.example .env
 
 docker compose -f infra/docker/docker-compose.yml up -d postgres
 
-pnpm run db:seed   # stub — add your schema when ready
 pnpm run dev
 ```
 

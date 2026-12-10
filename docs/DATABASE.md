@@ -8,5 +8,4 @@ Default local database name placeholder: `YOUR_DB_NAME`.
 
 ## Schema & seeding
 
-- Seed stub: `scripts/seed.ts` (`pnpm run db:seed`)
-- No sample tables ship with the starter. Add your `CREATE TABLE` / seed data there when ready.
+No seed scripts ship with this starter. Add your own migrations/seed flow when you introduce domain tables.
