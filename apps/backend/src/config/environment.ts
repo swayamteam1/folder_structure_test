@@ -33,7 +33,7 @@ export const config = {
     expiresIn: process.env.JWT_EXPIRES_IN || '7d'
   },
   db: {
-    connectionString: process.env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/pern_monorepo_dev',
+    connectionString: process.env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/YOUR_DB_NAME',
     maxPool: parseInt(process.env.PG_MAX_POOL || '20', 10),
     idleTimeoutMillis: parseInt(process.env.PG_IDLE_TIMEOUT || '30000', 10),
     connectionTimeoutMillis: parseInt(process.env.PG_CONNECTION_TIMEOUT || '5000', 10)

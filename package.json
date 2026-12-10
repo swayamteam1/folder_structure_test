@@ -1,8 +1,8 @@
 {
-  "name": "pern-monorepo",
+  "name": "your-app-name",
   "version": "1.0.0",
   "private": true,
-  "description": "Production-ready PERN Monorepo (PostgreSQL, Express, React+Vite+Tailwind, Node) in full TypeScript",
+  "description": "YOUR_APP_NAME — PostgreSQL, Express, React+Vite+Tailwind, Node monorepo in TypeScript",
   "workspaces": [
     "apps/*",
     "packages/*"
@@ -13,7 +13,7 @@
     "dev:backend": "pnpm --filter @apps/backend run dev",
     "dev:client": "pnpm --filter @apps/frontend run dev",
     "dev:server": "pnpm --filter @apps/backend run dev",
-    "dev:worker": "pnpm --filter @apps/worker run dev",
+    "dev:worker": "pnpm --filter @apps/backend run worker:dev",
     "build": "pnpm --filter ./packages/* run build && pnpm --filter ./apps/* run build",
     "lint": "pnpm -r run lint",
     "format": "prettier --write .",

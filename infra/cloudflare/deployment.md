@@ -4,9 +4,9 @@
 Build output directory: `apps/frontend/dist`
 Build command: `pnpm --filter @apps/frontend build`
 
-### Cloudflare Workers
-Deploy the edge proxy or scheduled worker:
+### Cloudflare Workers (Backend)
+Deploy the Express API via the Cloudflare Node adapter (`apps/backend/worker.mjs`):
 ```bash
-cd apps/worker
-wrangler deploy
+cd apps/backend
+pnpm run worker:deploy
 ```

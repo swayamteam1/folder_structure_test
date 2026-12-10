@@ -1,0 +1,55 @@
+WARNING — Cloudflare Workers Node Adapter (read before scaling or generating backend code)
+========================================================================================
+
+This monorepo deploys the Express API through Cloudflare Workers using the Node.js
+compatibility layer — not a classic always-on Node/Docker server by default.
+
+What is in use
+--------------
+- Entry: apps/backend/worker.mjs
+- Adapter: cloudflare:node → httpServerHandler
+- Runtime: Node HTTP (node:http createServer) wrapping the built Express app (dist/app.js)
+- Config: apps/backend/wrangler.jsonc with compatibility_flags including "nodejs_compat"
+- Local Node still works via apps/backend/src/server.ts (pnpm dev:backend)
+
+Why this matters for scaling
+----------------------------
+Cloudflare Workers are edge / isolate based. They are NOT the same as a long-lived
+Node process on a VM or container:
+
+1. CPU / wall-time limits apply per request. Heavy sync work, large uploads, or
+   long-running jobs can time out or be cancelled.
+2. No durable in-memory state across isolates. Do not rely on process-global caches,
+   singletons that must survive restarts, or "warm" background loops.
+3. Database connections: prefer serverless-friendly Postgres (pooled URLs, e.g. Neon /
+   Supabase pooler). A large pg.Pool sized for a single Node server can exhaust
+   connections when many Worker isolates open pools.
+4. Native modules, child_processes, filesystem writes, and some Node APIs may be
+   missing or restricted under nodejs_compat. Test on Wrangler before assuming
+   npm packages work.
+5. WebSockets, multi-minute streams, and cron-style work may need Workers-specific
+   features (or a separate always-on backend), not a blind Express port.
+6. Secrets and env vars must be provided as Worker bindings / Wrangler secrets —
+   worker.mjs copies string env values into process.env per request.
+
+Do not blindly use AI to "scale" or rewrite the backend
+-------------------------------------------------------
+Before asking an AI (or copying generic Express scaling advice):
+
+- Confirm whether production is Workers (worker.mjs) or traditional Node/Docker.
+- Do not add Redis-in-process, huge connection pools, disk caches, or background
+  workers without checking Cloudflare limits and patterns.
+- Do not generate a second parallel backend "for Cloudflare" — this repo already
+  unifies on one Express app + the Cloudflare Node adapter.
+- Read apps/backend/worker.mjs and wrangler.jsonc first, then design scaling
+  (Hyperdrive, external queues, separate compute, etc.) to match that runtime.
+
+Useful commands
+---------------
+- Local API (Node):     pnpm run dev:backend
+- Workers preview:      pnpm run dev:worker
+- Workers deploy:       cd apps/backend && pnpm run worker:deploy
+
+If you outgrow Workers limits, that is an intentional architecture decision —
+document it, then introduce a dedicated always-on service. Do not silently mix
+assumptions.

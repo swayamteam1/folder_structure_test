@@ -1,22 +1,19 @@
-import { API_BASE_URL } from '../constants';
-import type { ApiResponse } from '../types';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
-export async function apiRequest<T = any>(endpoint: string, options: RequestInit = {}): Promise<ApiResponse<T>> {
-  const token = localStorage.getItem('pern_auth_token');
-  const headers: HeadersInit = {
-    'Content-Type': 'application/json',
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    ...options.headers,
-  };
-
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    ...options,
-    headers,
+export async function apiFetch<T = unknown>(path: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(`${API_URL}${path}`, {
+    headers: {
+      'Content-Type': 'application/json',
+      ...(init?.headers || {})
+    },
+    ...init
   });
 
-  const data = await response.json();
   if (!response.ok) {
-    throw new Error(data.message || 'API request failed');
+    throw new Error(`Request failed: ${response.status}`);
   }
-  return data;
+
+  return response.json() as Promise<T>;
 }
+
+export default apiFetch;

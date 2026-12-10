@@ -5,7 +5,7 @@
 ---
 
 ```markdown
-You are an expert full-stack principal architect and senior engineer. I need you to completely transition, standardize, and implement a full-stack TypeScript monorepo (`apps/frontend`, `apps/backend`, `apps/worker`, `packages/*`, and `infra/docker`) for our enterprise project according to the exact technical mandates below.
+You are an expert full-stack principal architect and senior engineer. I need you to completely transition, standardize, and implement a full-stack TypeScript monorepo (`apps/frontend`, `apps/backend`, `packages/*`, and `infra/docker`) for our enterprise project according to the exact technical mandates below.
 
 ================================================================================
 [PROJECT CUSTOMIZATION DETAILS]
@@ -26,7 +26,7 @@ Please strictly follow these mandatory architectural standards:
 --------------------------------------------------------------------------------
 1. SINGLE ROOT .ENV (SINGLE SOURCE OF TRUTH)
 --------------------------------------------------------------------------------
-- All applications (`apps/frontend`, `apps/backend`, `apps/worker`, and Docker) MUST read exclusively from a single root `.env` file.
+- All applications (`apps/frontend`, `apps/backend`, and Docker) MUST read exclusively from a single root `.env` file.
 - `apps/frontend/vite.config.ts`: Must configure `envDir: path.resolve(__dirname, '../../')` so `VITE_` variables load even when running `pnpm run dev` directly from `apps/frontend`.
 - `apps/backend/src/config/environment.ts`: Must implement a dynamic upward directory crawler (scanning up to 6 parent directories from `__dirname`) so root `.env` is reliably found whether running from monorepo root, `cd apps/backend`, or compiled `dist/server.js`.
 - Root `.env` and `.env.example` must contain:
@@ -37,8 +37,8 @@ Please strictly follow these mandatory architectural standards:
   API_URL=http://localhost:5000/api
   CLIENT_URL=http://localhost:5173
   VITE_API_URL=http://localhost:5000/api
-  DATABASE_URL=postgresql://postgres:[PASSWORD]@localhost:5432/[DB_NAME]
-  # DATABASE_URL=postgresql://user:pass@ep-cool-pool-123.neon.tech/[DB_NAME]?sslmode=require
+  DATABASE_URL=postgresql://postgres:[PASSWORD]@localhost:5432/YOUR_DB_NAME
+  # DATABASE_URL=postgresql://user:pass@ep-cool-pool-123.neon.tech/YOUR_DB_NAME?sslmode=require
   PG_MAX_POOL=20
   PG_IDLE_TIMEOUT=30000
   PG_CONNECTION_TIMEOUT=5000
@@ -156,7 +156,7 @@ Apply the standard Swayam Solutions design tokens in `apps/frontend/src/styles/g
 --------------------------------------------------------------------------------
 8. CLOUDFLARE WORKER & DOCKER UPDATES
 --------------------------------------------------------------------------------
-- Update `apps/worker/wrangler.jsonc` and `apps/worker/src/index.ts` for edge serverless routing and health checks.
+- Backend Cloudflare deploy lives in `apps/backend`: `worker.mjs` (cloudflare:node `httpServerHandler`) and `wrangler.jsonc` with `nodejs_compat`. Do not maintain a separate `apps/worker` package.
 - Update `infra/docker/docker-compose.yml`, `apps/backend/Dockerfile`, and `apps/frontend/Dockerfile` to read directly from root `.env` and mount `schema.sql` into `/docker-entrypoint-initdb.d/init.sql`.
 
 --------------------------------------------------------------------------------

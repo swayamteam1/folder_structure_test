@@ -1,3 +1,6 @@
 # Cloudflare Edge Deployment
 
-This directory contains resources, configuration templates, and instructions for deploying edge services (Cloudflare Workers, Cloudflare Pages) within the PERN Monorepo.
+Resources and notes for deploying YOUR_APP_NAME to Cloudflare.
+
+- **Frontend**: Cloudflare Pages — build `apps/frontend`
+- **Backend**: Cloudflare Workers — `apps/backend/worker.mjs` + `apps/backend/wrangler.jsonc` (`pnpm run worker:deploy`)

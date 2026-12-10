@@ -1,16 +1,10 @@
-import type { User } from '../types';
-
 export interface AppState {
-  user: User | null;
   theme: 'light' | 'dark';
-  sidebarOpen: boolean;
 }
 
 class AppStore {
   private state: AppState = {
-    user: null,
-    theme: 'light',
-    sidebarOpen: true
+    theme: 'light'
   };
   private listeners: Set<(state: AppState) => void> = new Set();
 

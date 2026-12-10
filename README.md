@@ -1,94 +1,46 @@
-# PERN Monorepo Starter (PostgreSQL, Express, React + Vite + Tailwind, Node.js) in Full TypeScript
+# YOUR_APP_NAME
 
-A production-grade full-stack monorepo architecture built with clean modular separation, PostgreSQL connection pooling with `pg`, Express REST APIs, React 18+ with Vite & Tailwind CSS, shared monorepo packages, Docker infrastructure, and Cloudflare Worker support — all written in **TypeScript (`.ts` and `.tsx`)**.
+Full-stack TypeScript monorepo: PostgreSQL, Express, React (Vite + Tailwind), and Node.js.
 
-## 🚀 Tech Stack
+## Tech Stack
 
-- **Frontend Client**: [apps/frontend](file:///apps/frontend/) - React 18+ (`.tsx`), Vite, Tailwind CSS, React Router DOM, Context API.
-- **Backend Server**: [apps/backend](file:///apps/backend/) - Express (`.ts`), Node.js, PostgreSQL (`pg` Connection Pool), JWT Auth, RBAC.
-- **Worker**: [apps/worker](file:///apps/worker/) - Cloudflare Worker edge function template.
-- **Shared Packages**:
-  - `@packages/shared`: Shared constants, utility helpers, types, and DTOs in TypeScript.
-  - `@packages/validation`: Unified validation schemas (auth & users) in TypeScript.
-  - `@packages/eslint-config`: Shared linting rules.
-  - `@packages/prettier-config`: Shared formatting configuration.
-- **Infrastructure**: [infra/docker](file:///infra/docker/) - Multi-service Docker Compose (PostgreSQL 16, Express Server, React Client).
+- **Frontend**: [apps/frontend](apps/frontend) — React 18+, Vite, Tailwind CSS
+- **Backend**: [apps/backend](apps/backend) — Express, PostgreSQL (`pg`), Cloudflare Workers via `worker.mjs`
+- **Shared packages**: `@packages/shared`, `@packages/validation`, ESLint & Prettier configs
+- **Infrastructure**: [infra/docker](infra/docker) — Docker Compose (PostgreSQL 16, API, client)
 
----
-
-## 📁 Repository Structure
+## Repository Structure
 
 ```text
-├── .github/workflows/          # CI/CD pipelines (ci, test, deploy)
 ├── apps/
-│   ├── frontend/               # React + Vite + Tailwind CSS frontend (TSX)
-│   │   ├── public/             # Static public assets
-│   │   └── src/
-│   │       ├── app/            # Store (TS), router (TSX), and context providers (TSX)
-│   │       ├── assets/         # Images, icons, fonts
-│   │       ├── components/     # UI, common, forms, and layout components (TSX)
-│   │       ├── features/       # Modular features (auth, users, dashboard, settings) (TSX)
-│   │       ├── hooks/          # Custom reusable React hooks (TS)
-│   │       ├── layouts/        # Layout wrappers (MainLayout, AuthLayout) (TSX)
-│   │       ├── pages/          # Top-level route pages (TSX)
-│   │       ├── routes/         # Route definitions and route guards (TSX)
-│   │       ├── services/       # Fetch API client (TS)
-│   │       ├── styles/         # Tailwind and global CSS
-│   │       ├── types/          # Client-side TypeScript interfaces
-│   │       └── utils/          # Frontend helper utilities (TS)
-│   ├── backend/                # Express + Node.js + PostgreSQL backend (TS)
-│   │   ├── src/
-│   │   │   ├── config/         # PostgreSQL (pg pool), CORS, env configuration (TS)
-│   │   │   ├── constants/      # HTTP status codes and error definitions (TS)
-│   │   │   ├── middleware/     # Auth, error handling, validation, request logger (TS)
-│   │   │   ├── modules/        # Domain modules (auth, users, roles, permissions, dashboard)
-│   │   │   │   └── [module]/   # Controller, service, repository (SQL), and routes (TS)
-│   │   │   ├── routes/         # Central API route registration (TS)
-│   │   │   ├── services/       # Cross-cutting services (DB transaction, token) (TS)
-│   │   │   ├── types/          # Express and database TypeScript types
-│   │   │   └── utils/          # Logger and standard response helpers (TS)
-│   │   └── tests/              # Server automated tests
-│   └── worker/                 # Cloudflare Worker edge service
-├── packages/
-│   ├── shared/                 # Shared constants, types, schemas, utils (TS)
-│   ├── validation/             # Shared validation schemas (TS)
-│   ├── eslint-config/          # Shared ESLint configuration
-│   └── prettier-config/        # Shared Prettier configuration
-├── infra/
-│   ├── docker/                 # Docker Compose with PostgreSQL 16
-│   └── cloudflare/             # Cloudflare edge deployment notes & config
-├── scripts/                    # Automation scripts (database seed, cleanup, generator)
-└── docs/                       # Architecture, API, Database, and Deployment guides
+│   ├── frontend/               # React + Vite + Tailwind client
+│   └── backend/                # Express API + Cloudflare worker entry
+├── packages/                   # Shared TypeScript libraries
+├── infra/                      # Docker & Cloudflare notes
+├── scripts/                    # Seed, cleanup, generators
+└── docs/                       # Architecture & deployment guides
 ```
 
----
+## Getting Started
 
-## 🛠️ Getting Started
+### Prerequisites
+- Node.js v18+
+- pnpm v9+
+- PostgreSQL (local or Docker)
 
-### 1. Prerequisites
-- **Node.js**: v18.0.0 or higher
-- **pnpm**: v9+ (or npm/yarn)
-- **PostgreSQL**: Local instance running or Docker
-
-### 2. Quick Setup
+### Setup
 ```bash
-# 1. Install workspace dependencies
 pnpm install
-
-# 2. Copy the single root environment file
 cp .env.example .env
+# Edit .env: set YOUR_DB_NAME / secrets as needed
 
-# 3. Start PostgreSQL with Docker
 docker compose -f infra/docker/docker-compose.yml up -d postgres
 
-# 4. Run database seed (creates tables & initial data)
-pnpm run db:seed
-
-# 5. Start development servers in parallel
+pnpm run db:seed   # stub — add your schema when ready
 pnpm run dev
 ```
 
-The client app runs directly at `http://localhost:5173` and the server at `http://localhost:5000`.
-To run individually:
-- Client: `pnpm run dev:client`
-- Server: `pnpm run dev:server`
+- Client: `http://localhost:5173` — shows **Your app is working**
+- API health: `http://localhost:5000/api/health`
+
+Replace `YOUR_APP_NAME` / `YOUR_DB_NAME` placeholders across the repo when you name the project.

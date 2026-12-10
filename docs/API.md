@@ -2,25 +2,9 @@
 
 Base URL: `http://localhost:5000/api`
 
-## Health & Status
-- `GET /health`: Server status and PostgreSQL connection health.
+## Health
 
-## Authentication (`/api/auth`)
-- `POST /api/auth/register`: Register new user account.
-  - Body: `{ email, password, name }`
-- `POST /api/auth/login`: Authenticate and issue JWT.
-  - Body: `{ email, password }`
-- `GET /api/auth/me`: Retrieve current logged in user (Requires Bearer token).
+- `GET /health` — API status and PostgreSQL connection check.
+  - Success includes `message: "YOUR_APP_NAME API is working"`.
 
-## Users (`/api/users`)
-- `GET /api/users`: List users with pagination and search.
-- `GET /api/users/:id`: Get user details.
-- `PUT /api/users/:id`: Update user info.
-- `DELETE /api/users/:id`: Delete or deactivate user.
-
-## Roles & Permissions (`/api/roles`, `/api/permissions`)
-- `GET /api/roles`: List all system roles (e.g., admin, user, manager).
-- `GET /api/permissions`: List granular action permissions.
-
-## Dashboard (`/api/dashboard`)
-- `GET /api/dashboard/stats`: Aggregated summary statistics for overview cards.
+Add authenticated and domain routes here as you build them.

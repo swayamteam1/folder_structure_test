@@ -11,7 +11,6 @@ COPY package.json pnpm-workspace.yaml pnpm-lock.yaml* ./
 COPY packages/ ./packages/
 COPY apps/backend/package.json ./apps/backend/
 COPY apps/frontend/package.json ./apps/frontend/
-COPY apps/worker/package.json ./apps/worker/
 
 # Install all workspace dependencies
 RUN pnpm install --frozen-lockfile || pnpm install

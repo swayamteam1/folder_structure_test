@@ -1,13 +1,5 @@
-export interface UserDTO {
-  id: number;
-  email: string;
-  name: string;
-  isActive: boolean;
-  roles: string[];
-}
-
-export interface ApiResponseDTO<T = any> {
+export interface ApiResponseDTO<T = unknown> {
   success: boolean;
   message: string;
-  data: T;
+  data?: T;
 }

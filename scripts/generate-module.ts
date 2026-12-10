@@ -55,10 +55,9 @@ export default { findAll };
   [`${moduleName}.routes.ts`]: `// ${moduleName} Routes (TypeScript)
 import { Router } from 'express';
 import * as controller from './${moduleName}.controller';
-import { authenticate } from '../../middleware/authMiddleware';
 
 export const router = Router();
-router.get('/', authenticate, controller.getAll);
+router.get('/', controller.getAll);
 
 export default router;
 `

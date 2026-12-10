@@ -1,14 +1,14 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: pern-postgres
+    container_name: your-app-name-postgres
     restart: always
     # Init credentials for the Postgres image only (not app env vars).
     # App services read DATABASE_URL from the root .env via env_file.
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: pern_monorepo_dev
+      POSTGRES_DB: YOUR_DB_NAME
     ports:
       - "5433:5432"
     volumes:
@@ -23,14 +23,14 @@ services:
     build:
       context: ../../apps/backend
       dockerfile: Dockerfile
-    container_name: pern-backend
+    container_name: your-app-name-backend
     restart: always
     env_file:
       - ../../.env
     environment:
       # Docker-network DATABASE_URL (host `postgres`); credentials match the Postgres service above.
       # Outside Docker, apps use DATABASE_URL from the root .env only.
-      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/pern_monorepo_dev
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/YOUR_DB_NAME
     ports:
       - "5000:5000"
     depends_on:
@@ -43,7 +43,7 @@ services:
     build:
       context: ../../apps/frontend
       dockerfile: Dockerfile
-    container_name: pern-frontend
+    container_name: your-app-name-frontend
     restart: always
     env_file:
       - ../../.env
